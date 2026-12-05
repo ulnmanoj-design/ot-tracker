@@ -10,7 +10,7 @@
 <main>
 <section id="home" class="tab active">
  <div class="card hero"><div id="clock" class="clock">--:--:--</div><div id="date" class="muted"></div><div id="status" class="status"></div><div id="timer" class="timer"></div>
-  <div class="row"><button id="inBtn" class="btn go">▶ Clock In</button><button id="outBtn" class="btn stop">■ Clock Out</button></div></div>
+  <div class="row"><button id="inBtn" class="btn go">▶ Clock In</button><button id="outBtn" class="btn stop">■ Clock Out</button></div><button id="manualBtn" class="btn" style="width:100%">✍ Add times manually</button></div>
  <div class="card"><h2>Today</h2><div id="today"></div></div>
  <div class="card"><h2>Monthly Salary Summary</h2><div id="monthBox"></div></div>
  <div class="card"><h2>Recent Work History</h2><div id="recent"></div></div>
@@ -24,7 +24,7 @@
 <section id="set" class="tab"><div class="card"><h2>Settings</h2><div id="setForm"></div><p class="muted">Normal OT rate: <b id="rateOut"></b> / hour</p><button id="saveSet" class="btn go">Save Settings</button><p class="muted small">Changing settings never deletes records; totals are recalculated from the stored clock times.</p></div></section>
 </main>
 <nav><button data-t="home" class="on">🏠<span>Home</span></button><button data-t="cal">📅<span>Calendar</span></button><button data-t="hist">🕘<span>History</span></button><button data-t="rep">📊<span>Reports</span></button><button data-t="set">⚙️<span>Settings</span></button></nav>
-<dialog id="dlg"><h2 id="dTitle">Record</h2><label>Clock In<input id="dIn" type="datetime-local"></label><label>Clock Out<input id="dOut" type="datetime-local"></label><label>Note<input id="dNote" maxlength="120"></label><p id="dErr" class="err"></p>
+<dialog id="dlg"><h2 id="dTitle">Record</h2><label>Date<input id="dDate" type="date"></label><label>Clock In time<input id="dIn" type="time"></label><label>Clock Out time<input id="dOut" type="time"></label><label><input id="dNext" type="checkbox" style="width:auto"> Finished next day (overnight)</label><label>Note<input id="dNote" maxlength="120"></label><p id="dErr" class="err"></p>
  <div class="row"><button id="dSave" class="btn go">Save</button><button id="dDel" class="btn stop">Delete</button><button id="dCancel" class="btn">Cancel</button></div></dialog>
 <div id="toast"></div><div id="print"></div>
 <script src="js/calc.js"></script><script src="js/app.js"></script></body></html>
