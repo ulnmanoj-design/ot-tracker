@@ -9,6 +9,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTi
 const tm=ms=>new Date(ms).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 const dl=ms=>{const d=new Date(ms);return C.dateKey(ms)+'T'+C.p2(d.getHours())+':'+C.p2(d.getMinutes());};
 const live=()=>S.active?[...S.records,{id:'live',inMs:S.active.inMs,outMs:Date.now()}]:S.records;
+const hm=ms=>{const d=new Date(ms);return C.p2(d.getHours())+':'+C.p2(d.getMinutes());};
+const defRec=()=>{const n=new Date(),w=n.getDay()%6===0,s=S.settings,t=h=>{const[a,b]=h.split(':').map(Number);return new Date(n.getFullYear(),n.getMonth(),n.getDate(),a,b).getTime();};return{inMs:t(w?s.satStart:s.wdStart),outMs:t(w?s.satEnd:s.wdEnd),note:''};};
 const hrs=m=>(m/60).toFixed(2);
 // ---- Clock actions
 $('#inBtn').onclick=()=>{if(S.active)return toast('Already clocked in since '+tm(S.active.inMs));
@@ -17,11 +19,11 @@ $('#outBtn').onclick=()=>{if(!S.active)return toast('Not clocked in – nothing 
  if(Date.now()-S.active.inMs>H16)return openDlg('fix');
  S.records.push({id:'r'+Date.now(),inMs:S.active.inMs,outMs:Date.now(),note:''});S.active=null;save();render();toast('Clocked out');};
 // ---- Dialog (add / edit / fix missing clock-out)
-function openDlg(mode,id){editing={mode,id};const r=mode==='edit'?S.records.find(x=>x.id===id):mode==='fix'?{inMs:S.active.inMs,outMs:Date.now(),note:''}:{inMs:Date.now()-36e5,outMs:Date.now(),note:''};
+function openDlg(mode,id){editing={mode,id};const r=mode==='edit'?S.records.find(x=>x.id===id):mode==='fix'?{inMs:S.active.inMs,outMs:Date.now(),note:''}:defRec();
  $('#dTitle').textContent=mode==='edit'?'Edit record':mode==='fix'?'Missing clock-out – set the real finish time':'Add record';
- $('#dIn').value=dl(r.inMs);$('#dOut').value=dl(r.outMs);$('#dNote').value=r.note||'';$('#dErr').textContent='';$('#dDel').style.display=mode==='edit'?'':'none';$('#dlg').showModal();}
-$('#addBtn').onclick=()=>openDlg('add');$('#dCancel').onclick=()=>$('#dlg').close();
-$('#dSave').onclick=()=>{const i=new Date($('#dIn').value).getTime(),o=new Date($('#dOut').value).getTime(),err=m=>$('#dErr').textContent=m;
+ $('#dDate').value=C.dateKey(r.inMs);$('#dIn').value=hm(r.inMs);$('#dOut').value=hm(r.outMs);$('#dNext').checked=C.dateKey(r.outMs)!==C.dateKey(r.inMs);$('#dNote').value=r.note||'';$('#dErr').textContent='';$('#dDel').style.display=mode==='edit'?'':'none';$('#dlg').showModal();}
+$('#addBtn').onclick=$('#manualBtn').onclick=()=>openDlg('add');$('#dCancel').onclick=()=>$('#dlg').close();
+$('#dSave').onclick=()=>{const dd=$('#dDate').value,i=new Date(dd+'T'+$('#dIn').value).getTime(),o=new Date(dd+'T'+$('#dOut').value).getTime()+($('#dNext').checked?864e5:0),err=m=>$('#dErr').textContent=m;
  if(isNaN(i)||isNaN(o))return err('Enter both Clock In and Clock Out.');if(o<=i)return err('Clock Out must be after Clock In.');if(o-i>864e5)return err('A session cannot exceed 24 hours.');
  const id=editing.mode==='edit'?editing.id:'r'+Date.now();if(C.overlaps(S.records,i,o,id))return err('This overlaps another record (duplicate Clock In).');
  const rec={id,inMs:i,outMs:o,note:$('#dNote').value.trim()};
