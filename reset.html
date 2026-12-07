@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Refresh app files</title>
+<body style="font:17px/1.5 system-ui,sans-serif;padding:22px;max-width:480px;margin:auto">
+<h2>Refresh app files</h2><p id="m">Working…</p>
+<p><a id="go" href="./?fresh=1" style="display:inline-block;background:#0b3d91;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none">Open the app</a></p>
+<p style="color:#666;font-size:14px">This only clears the app's cached files. Your saved records and settings are not touched.</p>
+<script>(async()=>{const m=document.getElementById('m'),log=[];try{
+if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();log.push('Old service workers removed: '+rs.length);}
+if(window.caches){const ks=await caches.keys();for(const k of ks)await caches.delete(k);log.push('Cached file sets cleared: '+ks.length);}
+let n=0;try{n=JSON.parse(localStorage.getItem('mwot.v1')).records.length}catch(e){}
+log.push('Saved records on this device: '+n+' (untouched)');m.innerHTML='✅ Done<br>'+log.join('<br>');
+}catch(e){m.textContent='Error: '+e;}})();</script></body></html>
